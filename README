@@ -1,4 +1,13 @@
 
-A test for a non allocating clock with hours minutes and seconds.
+A test for a non allocating clock n Unity 6.3 with hours minutes and seconds.
 Uses a call to Grapics.RenderMesh in Update.
+
+
+Note that Unity 6.6 seems to have TextElement.SetText()  which will probably a cleaner option.
+See these for >6.6
+public void SetText(ReadOnlySpan<char> text);
+public void SetText(stringBuilder sb);
+
+
+
 
