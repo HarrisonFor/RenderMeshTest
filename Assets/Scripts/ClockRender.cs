@@ -3,16 +3,18 @@ using Unity.Collections;
 
 public class ClockRender : MonoBehaviour
 {
-    public Vector2[] mU0 = new Vector2[4];
-    public Vector2[] puc =  new Vector2[4];
+    public Material material;
+    // position of the clock in normalized viewport coordinates
+    // so [0.5, 0.5, 0] is the middle of the screen and [0,0,0] bottom left 
+    public Vector3 mViewPortPosRatio;
 
     private Mesh mMesh;
 
-    public Material material;
+    //used as temp vars to set the uvs
+    private Vector2[] puc =  new Vector2[4];
+
     RenderParams mRp;
     Matrix4x4 mPos1;
-
-    public Vector3 mViewPortPosRatio;
 
     private Vector3 mViewPortPos;
     Vector3 mCpos;
@@ -64,6 +66,8 @@ public class ClockRender : MonoBehaviour
         SetClockPos();
     }
 
+    // in my game the camera doesnt move so this only needs to be set
+    // when the screen changes size.
     void SetClockPos()
     {
         mViewPortPos.x = (float)Screen.width*mViewPortPosRatio.x;
@@ -102,6 +106,7 @@ public class ClockRender : MonoBehaviour
         mMinute = secondsRemaining/SECONDS_PER_MINUTE % SECONDS_PER_MINUTE;
         mSecond = secondsRemaining % SECONDS_PER_MINUTE;
 
+        // only update the uvs if we change anything!
         if (SetTime())
         {
              mMesh.SetUVs(0, uvs);
@@ -134,6 +139,7 @@ public class ClockRender : MonoBehaviour
             return true;
         }
 
+        // nothing changed
         return false;
     }
 
@@ -143,6 +149,8 @@ public class ClockRender : MonoBehaviour
         mMesh=new Mesh();
         mMesh.name="Clock";
 
+        //squares do not share any edges
+        //so each has 4 vertices.
         int ii;
         for (int i=0;i<8;i++)
         {   
@@ -157,6 +165,7 @@ public class ClockRender : MonoBehaviour
 
         var triangles= new NativeArray<int>(6*8,Allocator.Temp);
         
+        //
         int iv;
         for (int i=0;i<8;i++)
         {   
@@ -188,6 +197,7 @@ public class ClockRender : MonoBehaviour
 
         mMesh.SetUVs(0, uvs);
 
+        //we dont actually bother with setting the normals with these.
         var normals = new NativeArray<Vector3>(8,Allocator.Temp);
         
         normals[0] = Vector3.up;
@@ -200,8 +210,8 @@ public class ClockRender : MonoBehaviour
         normals[7] = Vector3.up;
 
         //mMesh.SetNormals(normals);
-
         mMesh.RecalculateNormals();
+
         mMesh.RecalculateBounds();
         triangles.Dispose();
         normals.Dispose();
@@ -209,6 +219,17 @@ public class ClockRender : MonoBehaviour
         //uvs.Dispose();
     }
 
+    /// <summary>
+    /// pos is the character to set (0-8, not bounds chacked!)
+    /// num is the character to show at that pos
+    /// </summary>
+    ///     
+    ///     the layout of the texture atlas
+    ///     0 1 2 3
+    ///     4 5 6 7
+    ///     8 9 : X
+    ///     X X X X
+    /// 
     void SetCharNum(int pos, int num)
     {
         int col= (int)charpos[num,0];

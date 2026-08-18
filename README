@@ -1,5 +1,5 @@
 
-A test for a non allocating clock n Unity 6.3 with hours minutes and seconds.
+A test for a non allocating clock in Unity 6.3 with hours minutes and seconds.
 Uses a call to Grapics.RenderMesh in Update.
 
 
@@ -8,6 +8,9 @@ See these for >6.6
 public void SetText(ReadOnlySpan<char> text);
 public void SetText(stringBuilder sb);
 
-
+The layout of the texture atlas could proibalby be better so you could more simply choose a
+number.
+You could also mess with the character kerning a bit - at the moment its all square.
+Or maybe just store the 4 UVs for each character in an array or dict.
 
 
