@@ -1,5 +1,5 @@
 
-A test for a non allocating clock in Unity 6.3 with hours minutes and seconds.
+A test for a non allocating clock display in Unity 6.3 with hours minutes and seconds.
 Uses a call to Grapics.RenderMesh in Update.
 
 
