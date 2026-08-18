@@ -1,0 +1,4 @@
+
+A test for a non allocating clock with hours minutes and seconds.
+Uses a call to Grapics.RenderMesh in Update.
+
