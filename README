@@ -14,3 +14,7 @@ You could also mess with the character kerning a bit - at the moment its all squ
 Or maybe just store the 4 UVs for each character in an array or dict.
 
 
+Also worth looking at Graphics.RenderMeshInstanced which renders multiple instances of a mesh using GPU instancing.
+
+          RenderMesh(ref RenderParams rparams, Mesh mesh, int submeshIndex, Matrix4x4 objectToWorld, Nullable<Matrix4x4> prevObjectToWorld = null);
+ RenderMeshInstanced(ref RenderParams rparams, Mesh mesh, int submeshIndex, T[] instanceData, int instanceCount = -1, int startInstance = 0);
